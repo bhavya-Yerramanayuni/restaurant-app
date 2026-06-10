@@ -1,14 +1,14 @@
-import Header from "../Header";
-import CartContext from "../../context/CartContext";
-import CartListView from "../CartListView";
-import EmptyCartView from "../EmptyCartView";
+import Header from '../Header'
+import CartContext from '../../context/CartContext'
+import CartListView from '../CartListView'
+import EmptyCartView from '../EmptyCartView'
 
 const Cart = () => (
   <CartContext.Consumer>
-    {(value) => {
-      const { cartList, removeAllCartItems } = value;
+    {value => {
+      const {cartList, removeAllCartItems} = value
 
-      const showEmptyView = cartList.length === 0;
+      const showEmptyView = cartList.length === 0
 
       return (
         <>
@@ -18,7 +18,7 @@ const Cart = () => (
             <EmptyCartView />
           ) : (
             <div>
-              <button type="button" onClick={removeAllCartItems}>
+              <button type='button' onClick={removeAllCartItems}>
                 Remove All
               </button>
 
@@ -26,9 +26,9 @@ const Cart = () => (
             </div>
           )}
         </>
-      );
+      )
     }}
   </CartContext.Consumer>
-);
+)
 
-export default Cart;
+export default Cart
